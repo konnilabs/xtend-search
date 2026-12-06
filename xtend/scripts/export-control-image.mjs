@@ -17,12 +17,14 @@ const sources=[];
 for(const directory of ['frontend','admin','server','shared','vendor-inputs'])for(const file of fs.readdirSync(path.join(root,directory),{recursive:true})){
  const name=directory+'/'+file;if(fs.statSync(path.join(root,name)).isFile()&&!name.includes('__pycache__')&&!name.endsWith('.pyc'))sources.push(name);
 }
-sources.push('package.json','package-lock.json','standalone.pages.json','upstream-searxng.json','scripts/build-control.cjs');
+sources.push('package.json','package-lock.json','standalone.pages.json','upstream-searxng.json','scripts/build-control.cjs','scripts/build-media-motion.cjs');
 const verify=`const fs=require('fs'),crypto=require('crypto');const root='/app/xtend/';const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(root+p)).digest('hex');console.log(JSON.stringify({version:JSON.parse(fs.readFileSync(root+'package.json')).version,files:Object.fromEntries(${JSON.stringify(sources)}.map(p=>[p,hash(p)])),bundles:Object.fromEntries(['admin/admin.css','standalone/search.css','standalone/page.mjs','standalone/admin-login.mjs'].map(p=>[p,hash('public/assets/xtend/'+p)]))}));`;
 const built=JSON.parse(execFileSync('docker',['run','--rm','--entrypoint','node',info.Id,'-e',verify],{encoding:'utf8'}));
 const hashFile=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-const sdkProvenance=JSON.parse(fs.readFileSync(path.join(root,'vendor-inputs/xtend-0.9.0-provenance.json')));
-if(hashFile(path.join(root,'vendor-inputs',sdkProvenance.artifact))!==sdkProvenance.sha256)throw new Error('SDK provenance mismatch');
+const sdkProvenance=JSON.parse(fs.readFileSync(path.join(root,'vendor-inputs/sdk-provenance.json')));
+for(const {artifact,sha256} of [sdkProvenance,...Object.values(sdkProvenance.buildPackages)]){
+ if(hashFile(path.join(root,'vendor-inputs',artifact))!==sha256)throw new Error('SDK provenance mismatch: '+artifact);
+}
 if(built.version!==VERSION)throw new Error('Packaged version mismatch');
 for(const file of sources)if(built.files[file]!==hashFile(path.join(root,file)))throw new Error('Image is older than release source: '+file);
 fs.mkdirSync(output,{recursive:true});

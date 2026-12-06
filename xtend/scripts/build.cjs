@@ -4,6 +4,7 @@ const {buildMaracaBundleAsync}=require('@ccslabs/xtend/maraca');
 const {buildPages}=require('@ccslabs/xtend/rmt-language/page-build');
 const {createRmtCompilationSession}=require('@ccslabs/xtend/rmt-language/compilation-session');
 const esbuild=require('esbuild');
+const buildMediaMotion=require('./build-media-motion.cjs');
 async function build(){
  const root=path.resolve(__dirname,'..'),out=path.join(root,'public/assets/xtend');
  fs.rmSync(out,{recursive:true,force:true});
@@ -13,6 +14,7 @@ async function build(){
  const session=createRmtCompilationSession({root});
  const sources=['frontend','admin'].flatMap(folder=>fs.readdirSync(path.join(root,folder),{recursive:true}).filter(file=>/\.(mjs|ts)$/.test(file)).map(file=>folder+'/'+file));
  try {
+ buildMediaMotion(root,session);
  const built=await buildMaracaBundleAsync({source:'frontend/search.rmt',out:'public/assets/xtend/maraca',profile:'production',lazy:'component',orchestration:'strict',kernel:'strict',kernelBootMode:'direct',hydration:'strict',validation:'auto',transitions:'auto',componentMode:'document',stackMode:'plan',css:'external',services:{clientEntry:'frontend/services.ts',targets:['browser'],strict:true,budgets:{clientBytes:20000},transport:{kind:'http-ndjson',basePath:'/api/xtend/services'}}},{rootDir:root,compileSource:session.compileSource,htmlSecurity:{sources}});
  if(!built.ok)throw Object.assign(new Error('Maraca-Build fehlgeschlagen'),{details:built.plan?.diagnostics || built});
  const report=JSON.parse(fs.readFileSync(path.join(out,'maraca/xtend.maraca.report.json')));

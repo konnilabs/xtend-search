@@ -1,4 +1,5 @@
 import {createHash,randomUUID} from 'node:crypto';
+import {isCloakedResultUrl} from './result-url.mjs';
 const languages=new Set(['all','de','en']);
 const times=new Set(['','day','week','month','year']);
 const categories=new Set(['general','images','news','videos','music','it','science','files','social media','weather']);
@@ -72,6 +73,7 @@ export function normalizeResults(raw,state,{imageGeneration=randomUUID()}={}){
  const data={...baseData(state),state,knowledgeCards:normalizeInfoboxes(raw.infoboxes,state)},seen=new Set();
  data.hasKnowledge=data.knowledgeCards.length>0;
  for(const result of raw.results.slice(0,100)){
+  if(isCloakedResultUrl(result.url))continue;
   const url=safeUrl(result.url);if(!url)continue;
   const imageUrl=safeUrl(result.img_src);
   const isImage=state.category==='images';

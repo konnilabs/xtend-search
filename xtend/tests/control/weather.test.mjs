@@ -92,3 +92,23 @@ test('weather approval and weighted quota survive an actual storage restart',asy
 test('malformed CAP geometry cannot produce a complete clear snapshot',()=>{assert.equal(parseDwd(zip({'a.xml':cap({polygon:'52,13 53,13'})})).incomplete,true);assert.equal(parseDwd(zip({'a.xml':cap({extra:'<geocode><valueName>EXCLUDE_POLYGON</valueName><value>91,0 92,0 92,1 91,0</value></geocode>'})})).incomplete,true);});
 
 test('rolling weather limits retain the previous month at the UTC boundary',async()=>{const h=await harness();try{await h.approve();const date=new Date(h.now),boundary=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1);h.advance(boundary-30000-h.now);await h.store.call('weatherReserve',{time:h.now,units:5});h.advance(60000);assert.deepEqual(await h.store.call('weatherBudget',{time:h.now}),{minute:5,hour:5,day:0,month:0});const reserved=await h.store.call('weatherReserve',{time:h.now,units:1});assert.equal(reserved.ok,true);assert.deepEqual(reserved.totals,{minute:6,hour:6,day:1,month:1});}finally{await h.close();}});
+
+test('German postal codes resolve locally, retain leading zeros and never fall through to a foreign match',async()=>{
+ const h=await harness();
+ try{
+  await h.approve();
+  for(const [postcode,city,latitude] of [['10115','Berlin',52.5323],['01067','Dresden',51.0547]]){
+   const result=await h.w.load(state(' '+postcode+' '));
+   assert.equal(result.weather.place.name,city);
+   assert.equal(result.weather.place.countryCode,'DE');
+   assert.equal(result.weather.place.latitude,latitude);
+   assert.equal(result.weather.place.id,'de-postcode:'+postcode);
+   assert.equal(result.weather.hasForecast,true);
+   assert.equal(result.weather.hasCurrent,true);
+  }
+  assert.equal(h.requests,4,'Only current and forecast are requested for each postcode');
+  assert.equal(h.w.budget.day,6);
+  assert.equal((await h.w.load(state('99999'))).empty,true);
+  assert.equal(h.requests,4,'Unknown German postcodes must not dispatch another lookup');
+ }finally{await h.close();}
+});

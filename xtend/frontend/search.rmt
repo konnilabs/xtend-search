@@ -405,7 +405,7 @@ template xtend.search {
                 { type "element" tag "p" text "Neugier braucht Freiraum." class "hero-subtitle" }
               ]
             } }
-            { type "element" tag "form" key "search-form" class "search-form" attributes { id "search-form" action "/search" method "get" role "search" } children [
+            { type "element" tag "form" key "search-form" class "search-form" attributes { "data-xtend-search-form" "v1" id "search-form" action "/search" method "get" role "search" } children [
               { type "element" tag "div" class "search-box" children [
                 { type "element" tag "span" class "search-icon" attributes { "aria-hidden" "true" } }
                 { type "element" tag "label" text "Suchbegriff" class "sr-only" attributes { for "search-input" } }

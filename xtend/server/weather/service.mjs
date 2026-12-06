@@ -4,6 +4,7 @@ import {weatherCondition,weatherIdentity,weatherTemperature,WEATHER_BUDGETS} fro
 import {preferenceSearchUrl as searchUrl} from '../preferences.mjs';
 import {requireRole,fail,integer} from '../control/contracts.mjs';
 import {DwdService} from './dwd.mjs';
+import {germanPostcodePlace} from './postcodes.mjs';
 import {VERSION} from '../control/release.mjs';
 const CURRENT='temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m';
 const HOURLY='temperature_2m,weather_code,precipitation_probability,is_day';
@@ -56,9 +57,23 @@ export class WeatherService {
   try{
    if(!state.q.trim()){yield {event:'weather.summary',data:snapshot(true)};return;}
    const policy=this.policy();if(!this.isEnabled())throw Error('weather_disabled');
-   const key=state.location?'id:'+state.language+':'+state.location:'name:'+state.language+':'+state.q;
-   const geodata=await this.cached('geo:'+key,3600000,async s=>{const url=new URL(state.location?'/v1/get':'/v1/search',this.geo);url.searchParams.set('language',state.language==='all'?'de':state.language.split('-')[0]);if(state.location)url.searchParams.set('id',state.location);else{url.searchParams.set('name',state.q);url.searchParams.set('count','5');url.searchParams.set('language',state.language==='all'?'de':state.language.split('-')[0]);}const raw=await this.json(url,1,s);return {places:(state.location?[raw]:Array.isArray(raw.results)?raw.results:[]).slice(0,5).map(place)};},combined);
-   if(!geodata.places.length){data.empty=true;data.emptyTitle='Kein passender Ort gefunden';data.emptyMessage='Bitte einen Ortsnamen oder eine Postleitzahl eingeben.';yield {event:'weather.summary',data:snapshot(true)};return;}
+   const query=state.q.trim(),postcode=!state.location&&/^[0-9]{5}$/.test(query);
+   let geodata;
+   if(postcode){
+    const match=germanPostcodePlace(query);
+    geodata={places:match?[match]:[]};
+   }else{
+    const key=state.location?'id:'+state.language+':'+state.location:'name:'+state.language+':'+query;
+    geodata=await this.cached('geo:'+key,3600000,async s=>{
+     const url=new URL(state.location?'/v1/get':'/v1/search',this.geo);
+     url.searchParams.set('language',state.language==='all'?'de':state.language.split('-')[0]);
+     if(state.location)url.searchParams.set('id',state.location);
+     else{url.searchParams.set('name',query);url.searchParams.set('count','5');}
+     const raw=await this.json(url,1,s);
+     return {places:(state.location?[raw]:Array.isArray(raw.results)?raw.results:[]).slice(0,5).map(place)};
+    },combined);
+   }
+   if(!geodata.places.length){data.empty=true;data.emptyTitle='Kein passender Ort gefunden';data.emptyMessage='Bitte einen Ortsnamen oder eine deutsche Postleitzahl eingeben.';yield {event:'weather.summary',data:snapshot(true)};return;}
    if(!state.location&&geodata.places.length>1){w.places=geodata.places.map(p=>({...p,url:searchUrl({...state,location:String(p.id)})}));data.countLabel='Bitte einen Ort auswählen';yield {event:'weather.summary',data:snapshot(true)};return;}
    const p=geodata.places[0];w.place={...p,label:p.label,timeLabel:new Intl.DateTimeFormat('de-DE',{timeZone:p.timezone,dateStyle:'medium',timeStyle:'short'}).format(new Date(this.now()))};w.hasPlace=true;data.countLabel='Wetter für '+p.name;yield {event:'weather.location',data:snapshot()};
    const endpoint=()=>{const url=new URL('/v1/forecast',this.api);url.searchParams.set('latitude',p.latitude);url.searchParams.set('longitude',p.longitude);url.searchParams.set('timezone',p.timezone);url.searchParams.set('temperature_unit','celsius');return url;};

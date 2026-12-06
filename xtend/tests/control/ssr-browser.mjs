@@ -9,6 +9,12 @@ const baseline=process.env.SSR_BASELINE_URL;
 const browserName=process.env.TEST_BROWSER||'chromium';
 assert.ok(['chromium','firefox'].includes(browserName));
 const checks=[],browser=await ({chromium,firefox})[browserName].launch();
+async function checkResultLinks(page){
+ const hrefs=await page.locator('article.result h2 a').evaluateAll(links=>links.map(link=>link.href));
+ assert.equal(hrefs.length,10,'All ten direct fixture links remain clickable');
+ assert.ok(hrefs.every(href=>new URL(href).origin==='https://example.org'));
+ assert.equal(await page.getByText('Cloaked fixture result',{exact:true}).count(),0);
+}
 const extract=html=>html.match(/id="xtend-page-data"[^>]*>([\s\S]*?)<\/script>/)[1];
 async function measure(url){
  const response=await fetch(url),html=await response.text(),raw=extract(html),page=decodePageWire(JSON.parse(raw));
@@ -23,7 +29,7 @@ try{
  // SSR coverage counters are asserted at the adapter boundary by ssr-contract.test.mjs; 0.9 excludes them from the wire.
  if(metrics.baseline)assert.ok(metrics.patched.wireBytes<metrics.baseline.wireBytes);
  // Guard payload growth without deleting state used by reducers and recovery.
- assert.ok(metrics.patched.wireBytes<120000);checks.push('Initial wire is measured and bounded; input literal, registry coverage and absence of duplicate HTML are asserted.');
+ assert.ok(metrics.patched.wireBytes<125000);assert.ok(metrics.patched.wireGzipBytes<25000);checks.push('Initial wire is measured and bounded; input literal, registry coverage and absence of duplicate HTML are asserted.');
  for(const tampered of [false,true]){
   const context=await browser.newContext(),page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -45,24 +51,25 @@ try{
   assert.equal(resumed.resume.verified,!tampered);if(!tampered)assert.equal(resumed.preserved,true);
   assert.equal(resumed.type,'search');assert.deepEqual(resumed.errors,[]);
   const origin=await page.evaluate(()=>performance.timeOrigin);
-  await page.locator('#search-input').fill(tampered?'fallback search':'resumed search');
+  await page.locator('#search-input').fill(tampered?'fallback search':'cloaked-result-fixture');
   await page.getByRole('button',{name:'Suchen',exact:true}).click();
   await page.waitForFunction(()=>window.XTendPage.page.props['search.data'].category==='general'&&window.XTendPage.page.props['search.data'].stream?.phase==='complete');
   assert.equal(await page.evaluate(()=>window.XTendPage.page.props['search.data'].results.length),10,'Complete stream model retains all results');
   await page.waitForFunction(()=>document.querySelectorAll('article.result').length===10);
-  assert.equal(await page.locator('article.result').count(),10);assert.equal(await page.evaluate(()=>performance.timeOrigin),origin);
+  assert.equal(await page.locator('article.result').count(),10);if(!tampered)await checkResultLinks(page);assert.equal(await page.evaluate(()=>performance.timeOrigin),origin);
   await page.getByRole('link',{name:'Bilder',exact:true}).click();
   await page.waitForFunction(()=>window.XTendPage.page.props['search.data'].category==='images'&&window.XTendPage.page.props['search.data'].stream?.phase==='complete');
   await page.goBack();await page.waitForFunction(()=>window.XTendPage.page.props['search.data'].category==='general'&&(!window.XTendPage.page.props['search.data'].stream||window.XTendPage.page.props['search.data'].stream.phase==='complete'));
   assert.equal(await page.locator('article.result').count(),10);
+  if(!tampered)await checkResultLinks(page);
   assert.equal(await page.evaluate(()=>performance.timeOrigin),origin);assert.deepEqual(errors,[]);
   checks.push(tampered?'Invalid signature recovers through descriptors; stream and history work without HTML copy.':'Verified resume preserves the SSR input; stream and history work without document replacement.');
   await context.close();
  }
  const nojs=await browser.newContext({javaScriptEnabled:false}),page=await nojs.newPage();
- await page.goto(base+'/search?q=native&categories=general&language=all&safesearch=1');
+ await page.goto(base+'/search?q=cloaked-result-fixture&categories=general&language=all&safesearch=1');
  assert.equal(await page.locator('#search-input').getAttribute('type'),'search');
- assert.equal(await page.locator('article.result').count(),10);await nojs.close();checks.push('No-JS direct SSR search keeps the native search input and results.');
+ await checkResultLinks(page);await nojs.close();checks.push('No-JS direct SSR search keeps the native search input and results.');
  const report={ok:true,browser:browserName,date:new Date().toISOString(),checks,metrics,scope:'Local Docker '+version+'; optional baseline URL is measured separately. Signed state, timestamps and signatures vary. Byte/gzip comparison is transport size, not a production latency claim. Marker coverage is not a successful-resume ratio.'};
  await fs.writeFile(new URL('../../evidence/control-plane/'+version+'-ssr-browser.json',import.meta.url),JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));

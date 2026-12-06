@@ -14,7 +14,7 @@ for name in [f'xtend-search-{version}-source.tar.gz', f'xtend-search-{version}-v
         report[name] = {'entries': len(members), 'privateRuntimeFiles': False, 'unsafePaths': False}
 with tarfile.open(root / f'xtend-search-{version}-source.tar.gz') as archive:
     names = {member.name.removeprefix('./') for member in archive.getmembers()}
-    for name in ['LICENSE', 'Dockerfile.control', 'Dockerfile.searxng', 'Dockerfile.control.dockerignore', '.dockerignore', 'compose.control.yml', 'xtend/vendor-inputs/xtend-0.9.0-provenance.json', 'xtend/server/standalone.mjs', 'xtend/admin/admin.rmt']:
+    for name in ['LICENSE', 'Dockerfile.control', 'Dockerfile.searxng', 'Dockerfile.control.dockerignore', '.dockerignore', 'compose.control.yml', 'xtend/vendor-inputs/sdk-provenance.json', 'xtend/server/standalone.mjs', 'xtend/admin/admin.rmt']:
         assert name in names, name
 report['sourceRebuildInputsPresent'] = True
 out = pathlib.Path(__file__).resolve().parents[2] / f'evidence/control-plane/{version}-archive-validation.json'

@@ -1,0 +1,10 @@
+{
+  "source": "https://download.geonames.org/export/zip/DE.zip",
+  "sourceDate": "2026-12-06",
+  "sourceSha256": "d9ebd7784fc1118a63ff8e64e82bc299b18543a8303f9036e763a360e2b44742",
+  "outputSha256": "7710c3656932ab9d3a097cccafa2f49e7e693208e1141e9ea53e8fe10eaa5ca9",
+  "attribution": "GeoNames (https://www.geonames.org/)",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "transformation": "Select one representative named point per five-digit code, favoring higher recorded accuracy.",
+  "entries": 8173
+}

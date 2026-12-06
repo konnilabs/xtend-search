@@ -1563,7 +1563,7 @@ template xtend.search {
               "tag" "form"
               "key" "search-form"
               "class" "search-form"
-              "attributes" {
+              "attributes" { "data-xtend-search-form" "v1"
                 "id" "search-form"
                 "data-xtend-cache" "reload"
                 "action" "/search"
@@ -1754,7 +1754,7 @@ template xtend.search {
                               "text" "▽"
                               "attributes" {
                                 "name" "filter"
-                                "pack" "search"
+                                "src" "/assets/xtend/icons/filter.svg"
                                 "size" "18px"
                                 "decorative" true
                                 "aria-hidden" "true"
@@ -1918,7 +1918,7 @@ template xtend.search {
               {
                 "type" "element"
                 "tag" "form"
-                "attributes" {
+                "attributes" { "data-xtend-search-form" "v1"
                   "id" "feedback-form"
                   "data-xtend-native" ""
                 }
@@ -3041,26 +3041,26 @@ template xtend.search {
 { type "element" tag "div" class "weather-hour-legend weather-legend-1" attributes { "aria-hidden" true } children [
  { type "element" tag "span" }
  { type "element" tag "span" }
- { type "component" component "x-icon" attributes { pack "search" name "temperature" size "14px" decorative true } }
- { type "component" component "x-icon" attributes { pack "search" name "rain-probability" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/temperature.svg" name "temperature" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/rain-probability.svg" name "rain-probability" size "14px" decorative true } }
 ] }
 { type "element" tag "div" class "weather-hour-legend weather-legend-2" attributes { "aria-hidden" true } children [
  { type "element" tag "span" }
  { type "element" tag "span" }
- { type "component" component "x-icon" attributes { pack "search" name "temperature" size "14px" decorative true } }
- { type "component" component "x-icon" attributes { pack "search" name "rain-probability" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/temperature.svg" name "temperature" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/rain-probability.svg" name "rain-probability" size "14px" decorative true } }
 ] }
 { type "element" tag "div" class "weather-hour-legend weather-legend-3" attributes { "aria-hidden" true } children [
  { type "element" tag "span" }
  { type "element" tag "span" }
- { type "component" component "x-icon" attributes { pack "search" name "temperature" size "14px" decorative true } }
- { type "component" component "x-icon" attributes { pack "search" name "rain-probability" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/temperature.svg" name "temperature" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/rain-probability.svg" name "rain-probability" size "14px" decorative true } }
 ] }
 { type "element" tag "div" class "weather-hour-legend weather-legend-4" attributes { "aria-hidden" true } children [
  { type "element" tag "span" }
  { type "element" tag "span" }
- { type "component" component "x-icon" attributes { pack "search" name "temperature" size "14px" decorative true } }
- { type "component" component "x-icon" attributes { pack "search" name "rain-probability" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/temperature.svg" name "temperature" size "14px" decorative true } }
+ { type "component" component "x-icon" attributes { src "/assets/xtend/icons/rain-probability.svg" name "rain-probability" size "14px" decorative true } }
 ] }
 
                                   {
@@ -3159,7 +3159,7 @@ template xtend.search {
                                       "class" "weather-reading weather-low"
                                       "attributes" { "title" "Tiefsttemperatur" }
                                       "children" [
-                                        { "type" "element" "tag" "x-icon" "text" "↓" "attributes" { "pack" "search" "name" "temperature-low" "size" "14px" "decorative" true "aria-hidden" true } }
+                                        { "type" "element" "tag" "x-icon" "text" "↓" "attributes" { "src" "/assets/xtend/icons/temperature-low.svg" "name" "temperature-low" "size" "14px" "decorative" true "aria-hidden" true } }
                                         { "type" "element" "tag" "span" "class" "weather-sr-label" "text" "Tiefsttemperatur: " }
                                         { "type" "element" "tag" "span" "class" "weather-value" "text" { "op" "if" "test" "$model.search.weatherUi.fahrenheit" "then" "$item.lowFahrenheit" "else" "$item.lowValue" } }
                                         { "type" "element" "tag" "span" "class" "weather-temperature-unit" "text" { "op" "if" "test" "$model.search.weatherUi.fahrenheit" "then" " °F" "else" " °C" } }
@@ -3171,7 +3171,7 @@ template xtend.search {
                                       "class" "weather-reading weather-high"
                                       "attributes" { "title" "Höchsttemperatur" }
                                       "children" [
-                                        { "type" "element" "tag" "x-icon" "text" "↑" "attributes" { "pack" "search" "name" "temperature-high" "size" "14px" "decorative" true "aria-hidden" true } }
+                                        { "type" "element" "tag" "x-icon" "text" "↑" "attributes" { "src" "/assets/xtend/icons/temperature-high.svg" "name" "temperature-high" "size" "14px" "decorative" true "aria-hidden" true } }
                                         { "type" "element" "tag" "span" "class" "weather-sr-label" "text" "Höchsttemperatur: " }
                                         { "type" "element" "tag" "span" "class" "weather-value" "text" { "op" "if" "test" "$model.search.weatherUi.fahrenheit" "then" "$item.highFahrenheit" "else" "$item.highValue" } }
                                         { "type" "element" "tag" "span" "class" "weather-temperature-unit" "text" { "op" "if" "test" "$model.search.weatherUi.fahrenheit" "then" " °F" "else" " °C" } }
@@ -3183,7 +3183,7 @@ template xtend.search {
                                       "class" "weather-reading weather-rain"
                                       "attributes" { "title" "Niederschlagswahrscheinlichkeit" }
                                       "children" [
-                                        { "type" "element" "tag" "x-icon" "text" "♧" "attributes" { "pack" "search" "name" "rain-probability" "size" "14px" "decorative" true "aria-hidden" true } }
+                                        { "type" "element" "tag" "x-icon" "text" "♧" "attributes" { "src" "/assets/xtend/icons/rain-probability.svg" "name" "rain-probability" "size" "14px" "decorative" true "aria-hidden" true } }
                                         { "type" "element" "tag" "span" "class" "weather-sr-label" "text" "Niederschlagswahrscheinlichkeit: " }
                                         { "type" "element" "tag" "span" "class" "weather-value" "text" "$item.rainValue" }
                                             { "type" "element" "tag" "span" "class" "weather-reading-unit" "text" " %" }
@@ -3320,7 +3320,18 @@ template xtend.search {
                               {
                                 "type" "element"
                                 "tag" "span"
-                                "text" " · Ortsdaten: GeoNames · Zeiten am gewählten Ort"
+                                "text" " · Ortsdaten: "
+                              }
+                              {
+                                "type" "element"
+                                "tag" "a"
+                                "text" "GeoNames (CC BY 4.0)"
+                                "attributes" { "href" "https://www.geonames.org/" "data-xtend-native" "" "rel" "noreferrer" }
+                              }
+                              {
+                                "type" "element"
+                                "tag" "span"
+                                "text" " · Zeiten am gewählten Ort"
                               }
                             ]
                           }
@@ -3335,12 +3346,13 @@ template xtend.search {
                 "test" "$model.search.data.reportable"
                 "then" {
                   "type" "element"
-                  "tag" "noscript"
+                  "tag" "div"
+                  "class" "native-report-fallback"
                   "children" [
                     {
                       "type" "element"
                       "tag" "form"
-                      "attributes" {
+                      "attributes" { "data-xtend-search-form" "v1"
                         "action" "/feedback/batch"
                         "method" "get"
                       }
