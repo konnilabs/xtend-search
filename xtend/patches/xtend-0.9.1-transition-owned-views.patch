@@ -1,0 +1,17 @@
+--- a/xtend-maraca/plan-runtime.mjs
++++ b/xtend-maraca/plan-runtime.mjs
+@@ -3551,7 +3551,13 @@
+       const graphFactory = nativeLifecycle?.wrapSurfaceFactory?.(surfaceFactory) || surfaceFactory;
+       const surfaceGraph = graphFactory ? graphFactory({
+         diagnosticLimit: options.diagnosticLimit,
+-        surfaces: surfaces.map(surface => ({ ...surface, initialState: surface.initialState || (surfaceHidden(state.snapshot(), surface) === true ? 'closed' : 'open') })),
++        surfaces: surfaces.map(surface => {
++          // A classic RMT view can be mounted while its transition-owned
++          // visibility is hidden. Controller closure is a separate lifecycle.
++          const transitionOwnedView = !isNative && reservedOwners.visibility && surface.kind === 'view';
++          const initiallyHidden = !transitionOwnedView && surfaceHidden(state.snapshot(), surface) === true;
++          return { ...surface, initialState: surface.initialState || (initiallyHidden ? 'closed' : 'open') };
++        }),
+         getSurfaceBoundary,
+         portals: asArray(artifact.portals).length ? artifact.portals : asArray(plan.portals),
+         overlays: asArray(artifact.overlays).length ? artifact.overlays : asArray(plan.overlays),

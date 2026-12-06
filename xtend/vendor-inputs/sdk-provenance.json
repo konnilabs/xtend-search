@@ -4,7 +4,7 @@
   "commit": "b9c1d5977aa22253ee9365f6da7b8f01f40ae47e",
   "packageVersion": "0.9.1",
   "artifact": "ccslabs-xtend-0.9.1-b9c1d5977aa2.tgz",
-  "sha256": "735ea98c5e3bf7ca64f9c179e2463a6b8df069522be4ecf8f647b0c1e4642ac7",
+  "sha256": "30a18de0b516a372905cb9da47bcc1a845e77eff5068b57ba7a86c33b932d56e",
   "packaging": "npm 11.17.0 pack --ignore-scripts from a git archive of the exact commit, excluding prebuilt tools/rmt-editor/vscode/*.vsix files.",
   "buildPackages": {
     "@ccslabs/xtend-compiler": {
@@ -15,7 +15,7 @@
     "@ccslabs/xtend-maraca": {
       "source": "xtend-maraca",
       "artifact": "ccslabs-xtend-maraca-0.9.1-b9c1d5977aa2.tgz",
-      "sha256": "cfe77bbfe20eda4c753208317098f64fbbd5ec878cb62f42ad76ae1c0892310d"
+      "sha256": "828913341ba324dd1a60e3703f664718e92cdfad220a369d5ea7538b1eb816a9"
     },
     "@ccslabs/xtend-rmt": {
       "source": "xtendrmt",
@@ -23,9 +23,16 @@
       "sha256": "f262e31731278e02a865dcc4afb40f6236799359d32f63ac808153e5c06ea4f6"
     }
   },
-  "overlay": {
-    "path": "patches/xtend-0.9.1-search-forms.patch",
-    "sha256": "5e6f6d2e4dac1cd20f9e45fb2726f9f2635fb4c00e84ad02cbae73bc2c11dee3",
-    "scope": "Allow opt-in first-party Search forms with a static local action and method in the descriptor renderer."
-  }
+  "overlays": [
+    {
+      "path": "patches/xtend-0.9.1-search-forms.patch",
+      "sha256": "5e6f6d2e4dac1cd20f9e45fb2726f9f2635fb4c00e84ad02cbae73bc2c11dee3",
+      "scope": "Allow opt-in first-party Search forms with a static local action and method in the descriptor renderer."
+    },
+    {
+      "path": "patches/xtend-0.9.1-transition-owned-views.patch",
+      "sha256": "14965d677c741e951248043bece4627401408fbfcd10438b4805d406e14230a6",
+      "scope": "Keep mounted classic RMT views under transition-owned visibility while preserving explicit controller lifecycle states."
+    }
+  ]
 }
