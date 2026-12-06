@@ -10,3 +10,6 @@
 *.woff -diff
 *.woff2 -diff
 messages.mo -diff
+
+# Unified patches contain context lines with whitespace.
+xtend/patches/*.patch whitespace=-blank-at-eol

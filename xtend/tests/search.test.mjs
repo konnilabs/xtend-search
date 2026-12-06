@@ -53,3 +53,12 @@ test('image retry identities preserve signed source URLs and stay stable within 
  assert.equal(one.thumbnail,batch.thumbnail);assert.equal(one.thumbnailKey,batch.thumbnailKey);assert.notEqual(one.thumbnail,retry.thumbnail);assert.equal(one.id,retry.id);
  for(const item of [one,retry])for(const value of [item.thumbnail,item.previewSrc]){const url=new URL(value,'https://local');assert.equal(url.origin,'https://local');assert.equal(url.pathname,'/image_proxy');assert.equal(url.searchParams.get('url'),source);assert.equal(url.searchParams.get('h'),'signed-source');}
 });
+
+test('cloaked Brave links are omitted before URL parsing can turn them into a local host',()=>{
+ const urls=['/go/v1/token','http:///go/v1/token','http://go/v1/token',
+  'https://search.brave.com/go/v1/token','https://example.org/go/v1/real-page'];
+ const raw={xtend:{schema:'searxng-xtend.core.v1'},results:urls.map(url=>({url}))};
+ const data=normalizeResults(raw,state);
+ assert.deepEqual(data.results.map(({url,previewHref})=>[url,previewHref]),[[urls.at(-1),urls.at(-1)]]);
+ assert.equal(normalizeResults({...raw,results:raw.results.slice(0,-1)},state).empty,true);
+});

@@ -28,6 +28,8 @@ def search(query, params):
     if fixture_kind == 'knowledge':
         results.append({'infobox': 'Fixture knowledge', 'content': 'Offline knowledge contract.', 'urls': [{'url': 'https://example.org/knowledge', 'title': 'Fixture source'}]})
         return results
+    if query == 'cloaked-result-fixture' and fixture_kind == 'general':
+        results.append({'url': '/go/v1/opaque-provider-token', 'title': 'Cloaked fixture result'})
     page = params.get('pageno', 1)
     for index in range(4):
         url = f'https://example.org/{name.replace(" ","-")}/{page}/{index}'

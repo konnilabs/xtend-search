@@ -3,6 +3,7 @@ const {buildMaracaBundleAsync}=require('@ccslabs/xtend/maraca');
 const {buildPages}=require('@ccslabs/xtend/rmt-language/page-build');
 const {createRmtCompilationSession}=require('@ccslabs/xtend/rmt-language/compilation-session');
 const esbuild=require('esbuild');
+const buildMediaMotion=require('./build-media-motion.cjs');
 async function main(){
  const root=path.resolve(__dirname,'..'),out=path.join(root,'public/assets/xtend');fs.mkdirSync(out,{recursive:true});
  const session=createRmtCompilationSession({root});const summaries=[];
@@ -12,13 +13,7 @@ async function main(){
   const options={source,out:`public/assets/xtend/${folder}/maraca`,profile:'production',sizeBudget:'warn',lazy:'component',orchestration:'strict',kernel:'strict',kernelBootMode:'direct',hydration:'strict',validation:'auto',transitions:admin?'auto':'strict',componentMode:'document',stackMode:'plan',css:'external',services:{clientEntry:entry,serverEntry:'server/control/server-services.ts',targets:['browser','node'],strict:true,budgets:{clientBytes:20000,serverBytes:300000},transport:{kind:'http-ndjson',basePath:'/api/xtend/services'}}};
   const built=await buildMaracaBundleAsync(options,{rootDir:root,compileSource:session.compileSource,htmlSecurity:{sources}});
   if(!built.ok)throw Object.assign(new Error('Maraca control build failed: '+folder),{details:built.plan?.diagnostics||built});
-  if(!admin){
-   const compiled=session.compileSource({text:fs.readFileSync(path.join(root,source),'utf8'),filePath:source});
-   const preset=compiled.orchestrationArtifacts?.animationEngine?.animations.find(record=>record.id==='search.media.expand');
-   if(!preset)throw Error('Compiled media animation preset missing');
-   fs.mkdirSync(path.join(root,'.xtend-build'),{recursive:true});
-   fs.writeFileSync(path.join(root,'.xtend-build/media-motion.mjs'),'export const mediaMotionPreset='+JSON.stringify(preset)+';\n');
-  }
+  if(!admin)buildMediaMotion(root,session);
   const configuration={applicationKey:admin?'xtend.search.admin':'xtend.search',viewTransitions:false,events:built.plan.orchestration?.artifact?.events||[]};
   const bootstrap=admin?
    `import {watchObservatory} from './admin/live.mjs';const csrf=document.querySelector('meta[name="csrf-token"]').content;startMaracaPageApplication({...${JSON.stringify(configuration)},publicKey}).then(client=>watchObservatory(client,csrf)).catch(error=>console.error("observatory-boot",error.message));`:
@@ -31,7 +26,7 @@ async function main(){
   await esbuild.build({entryPoints:[path.join(root,'server/control/storage-worker.mjs')],bundle:true,format:'esm',platform:'node',target:'node24',outfile:path.join(out,folder,'maraca/server/storage-worker.mjs')});
   summaries.push({folder,version:pages.manifest.version,sourceSha256:createHash('sha256').update(fs.readFileSync(path.join(root,source))).digest('hex'),services:built.plan.services?.status,htmlSecurity:built.plan.htmlSecurity});
  }
- fs.cpSync(path.join(root,'frontend/weather'),path.join(out,'weather'),{recursive:true});
+ for(const directory of ['weather','icons'])fs.cpSync(path.join(root,'frontend',directory),path.join(out,directory),{recursive:true});
  for(const file of ['mark.svg','image-placeholder.svg','favicon.png'])fs.copyFileSync(path.join(root,'frontend',file),path.join(out,file));
  const loginGraph=await esbuild.build({metafile:true,entryPoints:[path.join(root,'frontend/admin-login.mjs')],bundle:true,minify:true,format:'esm',platform:'browser',target:'es2022',outfile:path.join(out,'standalone/admin-login.mjs')});
  fs.writeFileSync(path.join(root,'evidence/mvc/login-browser-graph.json'),JSON.stringify(loginGraph.metafile,null,2));

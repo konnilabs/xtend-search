@@ -1,0 +1,92 @@
+--- a/xtendrmt/rmt-dom-descriptor-renderer.js
++++ b/xtendrmt/rmt-dom-descriptor-renderer.js
+@@ -1952,5 +1952,14 @@
+ 
++  // XTend.search uses declared first-party forms for native submission and progressive enhancement.
++  function isSearchShellForm(tag, descriptor) {
++    const attrs = descriptor.attributes;
++    return tag === 'form' && !descriptor.namespace && !descriptor.namespaceURI &&
++      attrs?.['data-xtend-search-form'] === 'v1' &&
++      (attrs.action === undefined || ['/search', '/admin', '/admin/logout', '/feedback/batch'].includes(attrs.action)) &&
++      (attrs.method === undefined || ['get', 'post'].includes(attrs.method)) && attrs.target === undefined;
++  }
++
+   function validateElementDescriptor(descriptor, context, depth) {
+     const tag = clampString(descriptor.tag, 'div');
+-    if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++    if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+       throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+@@ -2255,3 +2264,3 @@
+     const tag = clampString(descriptor.tag, 'div');
+-    if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++    if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+       throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+--- a/xtendrmt/rmt-core.esm.js
++++ b/xtendrmt/rmt-core.esm.js
+@@ -10622,5 +10622,14 @@
+ 
++      // XTend.search uses declared first-party forms for native submission and progressive enhancement.
++      function isSearchShellForm(tag, descriptor) {
++        const attrs = descriptor.attributes;
++        return tag === 'form' && !descriptor.namespace && !descriptor.namespaceURI &&
++          attrs?.['data-xtend-search-form'] === 'v1' &&
++          (attrs.action === undefined || ['/search', '/admin', '/admin/logout', '/feedback/batch'].includes(attrs.action)) &&
++          (attrs.method === undefined || ['get', 'post'].includes(attrs.method)) && attrs.target === undefined;
++      }
++
+       function validateElementDescriptor(descriptor, context, depth) {
+         const tag = clampString(descriptor.tag, 'div');
+-        if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++        if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+           throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+@@ -10925,3 +10934,3 @@
+         const tag = clampString(descriptor.tag, 'div');
+-        if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++        if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+           throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+--- a/xtendrmt/rmt-runtime.esm.js
++++ b/xtendrmt/rmt-runtime.esm.js
+@@ -10622,5 +10622,14 @@
+ 
++      // XTend.search uses declared first-party forms for native submission and progressive enhancement.
++      function isSearchShellForm(tag, descriptor) {
++        const attrs = descriptor.attributes;
++        return tag === 'form' && !descriptor.namespace && !descriptor.namespaceURI &&
++          attrs?.['data-xtend-search-form'] === 'v1' &&
++          (attrs.action === undefined || ['/search', '/admin', '/admin/logout', '/feedback/batch'].includes(attrs.action)) &&
++          (attrs.method === undefined || ['get', 'post'].includes(attrs.method)) && attrs.target === undefined;
++      }
++
+       function validateElementDescriptor(descriptor, context, depth) {
+         const tag = clampString(descriptor.tag, 'div');
+-        if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++        if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+           throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+@@ -10925,3 +10934,3 @@
+         const tag = clampString(descriptor.tag, 'div');
+-        if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++        if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+           throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+--- a/xtendrmt/rmt-runtime.browser.js
++++ b/xtendrmt/rmt-runtime.browser.js
+@@ -10622,5 +10622,14 @@
+ 
++      // XTend.search uses declared first-party forms for native submission and progressive enhancement.
++      function isSearchShellForm(tag, descriptor) {
++        const attrs = descriptor.attributes;
++        return tag === 'form' && !descriptor.namespace && !descriptor.namespaceURI &&
++          attrs?.['data-xtend-search-form'] === 'v1' &&
++          (attrs.action === undefined || ['/search', '/admin', '/admin/logout', '/feedback/batch'].includes(attrs.action)) &&
++          (attrs.method === undefined || ['get', 'post'].includes(attrs.method)) && attrs.target === undefined;
++      }
++
+       function validateElementDescriptor(descriptor, context, depth) {
+         const tag = clampString(descriptor.tag, 'div');
+-        if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++        if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+           throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);
+@@ -10925,3 +10934,3 @@
+         const tag = clampString(descriptor.tag, 'div');
+-        if (!SAFE_TAG_NAME.test(tag) || BLOCKED_TAG_NAMES.has(tag.toLowerCase())) {
++        if (!SAFE_TAG_NAME.test(tag) || (BLOCKED_TAG_NAMES.has(tag.toLowerCase()) && !isSearchShellForm(tag, descriptor))) {
+           throw createRendererError('rmt.dom.tag.unsafe', `Unsicherer oder ungueltiger Tag ${tag}`, descriptor, context);

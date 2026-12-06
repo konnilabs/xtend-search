@@ -299,7 +299,7 @@ quality-rule-form false
                 {
                   "type" "element"
                   "tag" "form"
-                  "attributes" {
+                  "attributes" { "data-xtend-search-form" "v1"
                     "action" "/admin/logout"
                     "method" "post"
                     "data-xtend-native" ""
@@ -425,7 +425,7 @@ quality-rule-form false
                               {
                                 "type" "element"
                                 "tag" "form"
-                                "attributes" {
+                                "attributes" { "data-xtend-search-form" "v1"
                                   "id" "weather-policy-form"
                                   "data-admin-service" "admin.weather.policy.set"
                                 }
@@ -635,7 +635,7 @@ quality-rule-form false
                               {
                                 "type" "element"
                                 "tag" "form"
-                                "attributes" {
+                                "attributes" { "data-xtend-search-form" "v1"
                                   "id" "motd-list-form"
                                   "data-admin-service" "admin.motd.set"
                                 }
@@ -703,7 +703,7 @@ quality-rule-form false
                               {
                                 "type" "element"
                                 "tag" "form"
-                                "attributes" {
+                                "attributes" { "data-xtend-search-form" "v1"
                                   "id" "motd-override-form"
                                   "data-admin-service" "admin.motd.set"
                                 }
@@ -770,7 +770,7 @@ quality-rule-form false
                               {
                                 "type" "element"
                                 "tag" "form"
-                                "attributes" {
+                                "attributes" { "data-xtend-search-form" "v1"
                                   "id" "motd-rotate-form"
                                   "data-admin-service" "admin.motd.set"
                                 }
@@ -1151,7 +1151,7 @@ quality-rule-form false
                                 "type" "element"
                                 "tag" "form"
                                 "class" "pool-filters"
-                                "attributes" {
+                                "attributes" { "data-xtend-search-form" "v1"
                                   "id" "pool-filters"
                                   "method" "get"
                                   "action" "/admin"
@@ -1534,7 +1534,7 @@ quality-rule-form false
                               {
                                 "type" "element"
                                 "tag" "form"
-                                "attributes" {
+                                "attributes" { "data-xtend-search-form" "v1"
                                   "id" "routing-form"
                                   "method" "post"
                                   "action" "/admin"
@@ -2040,7 +2040,7 @@ quality-rule-form false
                                   "type" "element"
                                   "tag" "form"
                                   "class" "policy-form"
-                                  "attributes" {
+                                  "attributes" { "data-xtend-search-form" "v1"
                                     "id" "policy-form"
                                     "method" "post"
                                     "action" "/admin"
@@ -2533,7 +2533,7 @@ quality-rule-form false
                                     {
                                       "type" "element"
                                       "tag" "form"
-                                      "attributes" {
+                                      "attributes" { "data-xtend-search-form" "v1"
                                         "id" "drain-form"
                                         "method" "post"
                                         "action" "/admin"
@@ -2658,7 +2658,7 @@ quality-rule-form false
                                     {
                                       "type" "element"
                                       "tag" "form"
-                                      "attributes" {
+                                      "attributes" { "data-xtend-search-form" "v1"
                                         "id" "probe-form"
                                         "method" "post"
                                         "action" "/admin"
@@ -2888,7 +2888,7 @@ quality-rule-form false
                                   "then" {
                                     "type" "element"
                                     "tag" "form"
-                                    "attributes" {
+                                    "attributes" { "data-xtend-search-form" "v1"
                                       "id" "quality-decision-form"
                                       "method" "post"
                                       "action" "/admin"
@@ -3042,7 +3042,7 @@ quality-rule-form false
                                   "then" {
                                     "type" "element"
                                     "tag" "form"
-                                    "attributes" {
+                                    "attributes" { "data-xtend-search-form" "v1"
                                       "method" "post"
                                       "action" "/admin"
                                       "data-admin-service" "admin.quality.resume"
@@ -3179,7 +3179,7 @@ quality-rule-form false
                                     "type" "element"
                                     "tag" "form"
                                     "class" "policy-form"
-                                    "attributes" {
+                                    "attributes" { "data-xtend-search-form" "v1"
                                       "id" "quality-rule-form"
                                       "method" "post"
                                       "action" "/admin"
@@ -3770,19 +3770,7 @@ quality-rule-form false
 
 }
 
-  action admin.notice.dismiss {
-    reduce state.admin.data.notices = []
-
-}
-
   action admin.error.dismiss {
-    reduce state.admin.request.status = "idle"
-
-}
-
-  action admin.feedback.clear {
-    reduce state.admin.feedback.items = []
-    reduce state.admin.data.notices = []
     reduce state.admin.request.status = "idle"
 
 }

@@ -317,3 +317,5 @@ html:has(#search-about[open]),html:has(#search-lightbox[open]),html:has(#report-
  .search-shell #filter-slot{top:64px;bottom:auto}
  .search-shell #filter-slot .filter-panel{max-height:calc(100dvh - 80px)}
 }
+
+@media (scripting: enabled){.native-report-fallback{display:none}}

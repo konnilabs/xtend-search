@@ -21,3 +21,25 @@ test('engine request contains only explicit reviewed fields, no categories, cook
 test('HTTP200 provider errors, unsafe URLs and foreign attribution never become successful results',async()=>{for(const [payload,expected]of [[{results:[],unresponsive_engines:[['engine one','CAPTCHA']]},'captcha'],[{results:[{url:'javascript:alert(1)',engines:['engine one']}],unresponsive_engines:[]},'unsafe_url_scheme'],[{results:[{url:'https://example.org',engines:['unapproved']}],unresponsive_engines:[]},'schema_invalid']]){const a=new SearxAdapter({baseUrl:'http://backend/',token:'fixture',fetchImpl:async url=>url.pathname==='/config'?json(catalog,200,capHeaders):json(payload)});await a.discover();const r=await a.execute(a.catalog.get('engine one'),query,AbortSignal.timeout(1000));assert.equal(r.outcome,'error');assert.equal(r.errorClass,expected);}});
 test('backend 429 remains backend ingress scope and retains Retry-After',async()=>{const a=new SearxAdapter({baseUrl:'http://backend/',token:'fixture',fetchImpl:async url=>url.pathname==='/config'?json(catalog,200,capHeaders):json({},429,{'Retry-After':'7200'})});await a.discover();const r=await a.execute(a.catalog.get('engine one'),query,AbortSignal.timeout(1000));assert.equal(r.errorClass,'backend_ingress_limit');assert.ok(r.retryNotBefore>Date.now()+7199000);});
 test('media proxy refuses unsigned requests and signed internal targets before any network read',async()=>{const media=new MediaProxy('fixture-only');for(const path of ['/media?u=garbage&exp=9999999999&h=unsigned',media.sign('http://127.0.0.1:80/private'),media.sign('http://[::ffff:127.0.0.1]/private')]){const res=response();res.on=()=>{};await media.handle({},res,new URL(path,'http://localhost'));assert.ok([403,502].includes(res.status));}assert.equal(media.active,0);});
+
+test('the backend adapter omits cloaked links while retaining direct results from the provider',async()=>{
+ const cloaked=['/go/v1/token','http:///go/v1/token','http://go/v1/token','https://search.brave.com/go/v1/token'];
+ const direct='https://example.org/go/v1/real-page';
+ for(const [urls,expected] of [[cloaked,[]],[[...cloaked,direct],[direct]]]){
+  const payload={results:urls.map(url=>({url,engines:['engine one']})),unresponsive_engines:[]};
+  const adapter=new SearxAdapter({baseUrl:'http://backend/',token:'fixture',fetchImpl:async url=>url.pathname==='/config'?json(catalog,200,capHeaders):json(payload)});
+  await adapter.discover();
+  const result=await adapter.execute(adapter.catalog.get('engine one'),query,AbortSignal.timeout(1000));
+  assert.equal(result.outcome,expected.length?'success':'empty');
+  assert.deepEqual(result.results.map(row=>row.url),expected);
+ }
+});
+
+test('discovery excludes Brave Web even when enabled and retains the media engines',async()=>{
+ const engines=['brave','brave.images','brave.news','brave.videos'].map(name=>({...catalog.engines[0],name}));
+ const nativeHealth={schema:'xtend.engine-health.v1',engines:engines.map(({name:id})=>({id,scope:'a'.repeat(32)}))};
+ const adapter=new SearxAdapter({baseUrl:'http://backend/',token:'fixture',fetchImpl:async()=>json({...catalog,engines,xtend_engine_health:nativeHealth},200,{...capHeaders,'X-XTend-Engine-Health-Contract':'engine-health-v1'})});
+ await adapter.discover();
+ assert.deepEqual([...adapter.catalog.keys()],['brave.images','brave.news','brave.videos']);
+ assert.equal(adapter.nativeScopes.has('brave'),false);
+});

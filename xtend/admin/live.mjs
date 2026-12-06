@@ -1,9 +1,5 @@
 import {scrollElement,focusElement} from '../frontend/browser-capabilities.mjs';
 import {createAppServiceRegistry,createHttpAppServiceTransport} from '@ccslabs/xtend/maraca/app-services';
-import '@ccslabs/xtend/components/xsurfacemanager.js';
-import '@ccslabs/xtend/components/xsidepanel.js';
-import '@ccslabs/xtend/components/xdialog.js';
-import '@ccslabs/xtend/components/xtoast.js';
 import services from './services.ts';
 import {pauseObservation} from './live-service-core.mjs';
 export function watchObservatory(client,csrf){
@@ -39,7 +35,7 @@ export function watchObservatory(client,csrf){
  let layoutUpdate=null,geometry='',geometryPanel=null;
  function surfaces(){
   if(controller.signal.aborted)return;
-  const manager=document.getElementById('observatory-surfaces'),panel=document.getElementById('source-panel');if(!manager||!panel)return;
+  const manager=document.getElementById('observatory-surfaces'),panel=document.getElementById('source-panel');if(typeof manager?.openSurface!=='function'||typeof panel?.setPanelMode!=='function')return;
   const narrow=matchMedia('(max-width: 900px)').matches;
   const mode=narrow?'fullscreen':'docked';
   if(client.getRuntime().model.getState('admin.layout').mode!==mode){

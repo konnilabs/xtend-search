@@ -1,22 +1,22 @@
 {
   "schema": "xtend.search.searxng-pin.v1",
   "repository": "https://github.com/searxng/searxng",
-  "commit": "629368e40c2aa4edffb05636a8bbc23d2eaa5923",
-  "version": "2026.10.23+629368e40",
+  "commit": "41017942909eb759cf3f0ed820d7b8001582ef0a",
+  "version": "2026.12.6+410179429",
   "backendContract": "engine-json-v1",
   "reviewedIntegratedFiles": {
-    "searx/webapp.py": "890726edda552c650c696b0927806543c5aa506f51206af4eec1a1bf02385205",
+    "searx/webapp.py": "afd8c50dda95cf25ab9b83b9031f6a37aaa980c6329b4d693a40b885189dcfba",
     "searx/webadapter.py": "fa1c9a5d02eabd4f91b715efaa759fc5a3fb33d95c7a92a0e25e1fa7b0c20aa6",
-    "searx/webutils.py": "0c193cc553ed8e7db20ddc6b2072f0226e4b2a408fc8e30a5a9e369a9ff14851",
+    "searx/webutils.py": "7b4f019072226772e47a74328d98aac2931a84f6aa7d915fb8fefc8862b4b74a",
     "searx/results.py": "9b7f246037a66d7cdf91c77f2de105989d95f7f8c93e745998bff51761e05ae8",
     "searx/search/__init__.py": "683ce2bf1e83f5cbd5aa22362370d4ec5f65fc244bafe3d7bd9acfb65a441bd4",
     "searx/search/processors/abstract.py": "eb06c4bb029fa9794bf8a4bc1d21c61f3b87c5cfbd24d6aae93ec15c7776556c",
-    "searx/search/processors/online.py": "256762f1d762d7d1d02f227e79566f56e9a4ce94b8cccc1faa0c658c2238d39b",
+    "searx/search/processors/online.py": "de52bbe60a056b06b42440f7ea39ede6613ee9e5b2567c74c24b014e448ed6e9",
     "searx/search/processors/offline.py": "3bba7315b1d7fe97fe28275368f52d4bd5c64a758d7bfb48c53c83fe7daec294",
-    "searx/result_types/_base.py": "1b0fe4ec19a9229926bf31ce5ead6fc032c7cb992da5cc39ca10a20e82581ece",
+    "searx/result_types/_base.py": "8f4591efff1cca725a2936b334b83403523fca8cd7e01a71a421be83b8031fe7",
     "searx/favicons/cache.py": "5f50eaf799b9a9454913411c6e35bbf0c091b2449a14e283bf3f47d74587ad5f",
     "searx/favicons/resolvers.py": "f4f29482fa2a2318bd727ecffdb2e85085721f27004dd9094c824ec9e06ad79c",
-    "searx/settings.yml": "4d1d1619ce82fbe1584dd050988e394e47aff0ed76a43bb99895ce34b94f1b6d",
+    "searx/settings.yml": "207a754f421486a120337fdf700b490f3ab5ce0ebfa734447acc21bc2058a50f",
     "searx/xtend_stream.py": "ebc32d3a262ec34e29b77d7c98e7c2864acc1dc839c7708cce0edcf226b6f00b",
     "searx/xtend_integration.py": "a7f2e35bd2d7a3234a13346acaa2d04061ecf2b61c0dda6a59108973d7136c38",
     "xtend/server/backend.py": "907eaf8b2f5149f7a7f494116f3bc7d549e23a3ab13f65f331226097a518b719",
@@ -25,11 +25,11 @@
     "xtend/server/engine_health.py": "569f36e2c8857bc05da4b448ead3ebd88d011cd99c7433fc07011133441ab2c4",
     "searx/engines/duckduckgo_definitions.py": "164f273b8e6d1315d504081f7d20bc0248013c9cc37f9201ce34662d4fadec4f",
     "searx/engines/brave.py": "e571c9f85eac3fa19cd0db28487dc040919b58e347665bf0ddc150ce2fe82688",
-    "searx/engines/duckduckgo.py": "03641292ddfd05c468716b1668f17d73362a59f02f4d48c551415e9dbcc17114",
+    "searx/engines/duckduckgo.py": "c6f1c2a57893552be464692beb3233d1730cc0270a5666d4171c08b0d45332fb",
     "searx/engines/resulthunter.py": "ec34dae4d943ef41c543fff6079dfdb976ea408778a75dd563a8d5781602f87c",
-    "searx/engines/xprivo.py": "be3b32039e8b8fc0c30831ee85516d2cd17262b27748dd3f78589032990f6984",
-    "searx/network/network.py": "565e6d852ff317827aac82bf5c22b2e74949e056579e40e30666fd135972e1ad",
-    "searx/utils.py": "835fcad23f419df9fa285ce97623f0bf9d5b2b3ff578c83dc39878dbb24c142f"
+    "searx/engines/xprivo.py": "0802ba20de744db4e47dd82c2a434d6b9f057f84469659fffe4e48001a432f62",
+    "searx/network/network.py": "7b54a4d21d36b382db1ad9db7d01b4bdc31e921a3d5e7399fde03fb0c43ef8c5",
+    "searx/utils.py": "726a508dfffc1e63ca628dc8a05b9868d97574368a5eb5961fe1e53166d1d6c1"
   },
-  "review": "xtend/docs/RELEASE-0.7.5.md"
+  "review": "xtend/docs/RELEASE-0.7.7.md"
 }

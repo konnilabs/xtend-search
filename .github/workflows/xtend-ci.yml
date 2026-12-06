@@ -39,7 +39,7 @@ jobs:
       - name: Build Maraca search and Observatory
         run: npm run build:control
       - name: Run application and contract tests
-        run: npm run test:control
+        run: npm run test:control && npm test
 
   searxng-boundary:
     runs-on: ubuntu-24.04
@@ -74,7 +74,7 @@ jobs:
         run: |
           fixture_image="xtend-search:$(node -p "require('./xtend/package.json').version")"
           docker build -f Dockerfile.control -t "$fixture_image" .
-          docker build -f Dockerfile.searxng -t xtend-search-searxng:0.7.5 .
+          docker build -f Dockerfile.searxng -t xtend-search-searxng:0.7.7 .
           echo "FIXTURE_IMAGE=$fixture_image" >> "$GITHUB_ENV"
       - name: Run isolated OAuth, XScaler and responsive UI gates
         env:

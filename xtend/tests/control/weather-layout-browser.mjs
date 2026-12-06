@@ -132,6 +132,14 @@ try{
   runs.push({width,sectionCls:metrics.cls,shifts:metrics.shifts,geometry,units,streamAfterLayoutMs:metrics.end-metrics.start,cacheClock:{now:cacheClock.now,expiresAt:cacheClock.expiresAt},restoredStreams,expiredRestore,providerCounterDelta:Object.fromEntries(Object.keys(after).map(k=>[k,after[k]-before[k]]))});
   await context.close();
  }
+ const postalContext=await browser.newContext(),postal=await postalContext.newPage();
+ await postal.goto(base+'/search?categories=weather');
+ await postal.waitForFunction(()=>window.XTendPage);
+ await postal.locator('#search-input').fill('01067');
+ await postal.getByRole('button',{name:'Suchen',exact:true}).click();
+ await postal.waitForFunction(()=>{const data=window.XTendPage.page.props['search.data'];return data.stream?.phase==='complete'&&data.weather?.hasForecast;});
+ assert.match(await postal.locator('.weather-content').textContent(),/01067 Dresden/);
+ await postalContext.close();
  const noJs=[];
  for(const width of [320,390,1440,3840]){
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width,height:1000}}),page=await context.newPage();
