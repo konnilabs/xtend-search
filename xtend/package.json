@@ -27,7 +27,7 @@
     "@ccslabs/xtend-maraca": "file:vendor-inputs/ccslabs-xtend-maraca-0.9.1-b9c1d5977aa2.tgz",
     "@ccslabs/xtend-rmt": "file:vendor-inputs/ccslabs-xtend-rmt-0.9.1-b9c1d5977aa2.tgz",
     "esbuild": "0.28.2",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "rollup": "4.69.2",
     "terser": "5.51.4",
     "typescript": "5.9.3"
