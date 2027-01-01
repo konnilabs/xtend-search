@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@ccslabs/xtend": "file:vendor-inputs/ccslabs-xtend-0.9.1-b9c1d5977aa2.tgz",
-    "fast-xml-parser": "5.12.1"
+    "fast-xml-parser": "5.12.2"
   },
   "devDependencies": {
     "@ccslabs/xtend-compiler": "file:vendor-inputs/ccslabs-xtend-compiler-0.9.1-b9c1d5977aa2.tgz",
